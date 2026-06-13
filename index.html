@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>جاري الفحص...</title>
+
+<style>
+body{
+    margin:0;
+    background:#000;
+    color:#00ff00;
+    font-family:Consolas, monospace;
+    overflow:hidden;
+}
+
+.container{
+    padding:20px;
+}
+
+h1{
+    text-align:center;
+}
+
+#terminal{
+    white-space:pre-line;
+    font-size:18px;
+    line-height:1.6;
+}
+
+#finalMessage{
+    display:none;
+    text-align:center;
+    margin-top:40px;
+    font-size:32px;
+    color:white;
+}
+
+.blink{
+    animation:blink 1s infinite;
+}
+
+@keyframes blink{
+    50%{
+        opacity:0;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>⚠ جاري فحص النظام...</h1>
+    <div id="terminal"></div>
+
+    <div id="finalMessage">
+        😂 تم خداعك!<br><br>
+        هذه مجرد مزحة من صديقك.<br><br>
+        لا يوجد أي اختراق أو جمع بيانات.
+    </div>
+</div>
+
+<script>
+
+const lines = [
+"[✓] الاتصال بالخادم...",
+"[✓] فحص الجهاز...",
+"[✓] تحليل التطبيقات...",
+"[✓] البحث عن الملفات...",
+"[✓] فحص الصور...",
+"[✓] تحميل البيانات...",
+"[✓] اكتمل الفحص بنسبة 25%...",
+"[✓] اكتمل الفحص بنسبة 50%...",
+"[✓] اكتمل الفحص بنسبة 75%...",
+"[✓] اكتمل الفحص بنسبة 100%...",
+"",
+"جارٍ استخراج المعلومات...",
+"",
+"⚠ تم العثور على 9999 ملف سري!",
+"",
+"😂 انتظر قليلاً..."
+];
+
+let i = 0;
+
+function typeLine(){
+    if(i < lines.length){
+        document.getElementById("terminal").innerHTML += lines[i] + "\n";
+        i++;
+        setTimeout(typeLine, 900);
+    }else{
+        setTimeout(()=>{
+            document.querySelector(".container h1").style.display="none";
+            document.getElementById("terminal").style.display="none";
+            document.getElementById("finalMessage").style.display="block";
+        },2000);
+    }
+}
+
+typeLine();
+
+</script>
+
+</body>
+</html>
